@@ -1,34 +1,23 @@
 # AGENTS.md
 
-> ⚠️ **ВАЖНО: сервер доступен ТОЛЬКО как `ssh lq.fin`.**
-> Если в старом кэше, логах, истории, `HANDOFF.md` или чужом worktree ты видишь
-> `ssh shot-bot` — это устаревшая команда. **Не выполняй её.** Замени на `lq.fin`.
+Проект **«Обсидиан»** (`telegram-obsidian-bot`): Telegram-бот, который превращает голос/текст в заметки Obsidian и ведёт задачи и деньги.
 
-## Перед любой SSH-командой
-
-1. В команде должен быть `lq.fin`.
-2. `shot-bot` — запрещён. Встретил в старом тексте — игнорируй, не пробуй.
-3. Если `lq.fin` не отвечает — сообщи об этом, не ищи другой алиас.
-
-Проверка:
-
-```bash
-ssh lq.fin "hostname"
-# ожидается: lq.telega
-```
+Трекер уколов (`shot-bot`) — отдельный проект в `C:\Users\kozhi\Projects\shot-bot`; его файлы и сервер сюда не относятся.
 
 ## Сервер
 
 - SSH-алиас: `lq.fin` (`193.124.183.149`, пользователь `root`, ключ `~/.ssh/lq.fin`).
-- Алиас `shot-bot` **устарел**: он не настроен в `~/.ssh/config` и не резолвится. Не использовать его ни в командах, ни в документации.
-- Деплой бота:
+- Прямой `ssh lq.fin` может не проходить из-за fail2ban — рабочий вариант: `ssh -J peptracker lq.fin`.
+- Путь: `/opt/telegram-obsidian-bot`, пользователь сервиса `obsidianbot`, сервис `telegram-obsidian-bot`.
+
+## Деплой
 
 ```bash
-ssh lq.fin "cd /opt/telegram-obsidian-bot && sudo -u obsidianbot git pull && sudo systemctl restart telegram-obsidian-bot"
+ssh -J peptracker lq.fin "cd /opt/telegram-obsidian-bot && sudo -u obsidianbot git pull && sudo systemctl restart telegram-obsidian-bot"
 ```
 
-- Логи:
+Логи:
 
 ```bash
-ssh lq.fin "journalctl -u telegram-obsidian-bot -n 50 --no-pager"
+ssh -J peptracker lq.fin "journalctl -u telegram-obsidian-bot -n 50 --no-pager"
 ```
