@@ -6,18 +6,19 @@
 
 ## Сервер
 
-- SSH-алиас: `lq.fin` (`193.124.183.149`, пользователь `root`, ключ `~/.ssh/lq.fin`).
-- Прямой `ssh lq.fin` может не проходить из-за fail2ban — рабочий вариант: `ssh -J peptracker lq.fin`.
+- Хост: `150.237.71.156` (Ubuntu 24.04, Нидерланды), пользователь `root`, вход по паролю (SSH-ключ пока не настроен).
 - Путь: `/opt/telegram-obsidian-bot`, пользователь сервиса `obsidianbot`, сервис `telegram-obsidian-bot`.
+- Старый сервер `lq.fin` (`193.124.183.149`) удалён — не использовать.
+- Дашборд Mini App (`dashboard/`) на сервере не развёрнут, `DASHBOARD_URL` не задан.
 
 ## Деплой
 
 ```bash
-ssh -J peptracker lq.fin "cd /opt/telegram-obsidian-bot && sudo -u obsidianbot git pull && sudo systemctl restart telegram-obsidian-bot"
+ssh root@150.237.71.156 "cd /opt/telegram-obsidian-bot && sudo -u obsidianbot git pull && sudo systemctl restart telegram-obsidian-bot"
 ```
 
 Логи:
 
 ```bash
-ssh -J peptracker lq.fin "journalctl -u telegram-obsidian-bot -n 50 --no-pager"
+ssh root@150.237.71.156 "journalctl -u telegram-obsidian-bot -n 50 --no-pager"
 ```
